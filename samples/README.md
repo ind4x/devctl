@@ -1,20 +1,12 @@
-# Samples
+# Generated Project Samples
 
-This directory contains examples of projects generated using `devctl`. These
-samples demonstrate the standardized architecture, configuration, and security
-boilerplate implemented by the CLI.
+Reference projects generated with `devctl` illustrating the default full-stack layout, Docker database configuration, and frontend dev proxy.
 
-## Contents
+## Included Samples
 
-- `sample-api`: A Spring Boot application featuring JWT-based security and a
-  Docker Compose setup for PostgreSQL or MySQL.
-- `sample-front`: An Angular application featuring a pre-configured
-  development proxy and environment-specific configurations.
+- [`sample-api/`](sample-api/): Spring Boot (Maven) backend with a [`docker-compose.yml`](sample-api/docker-compose.yml) provisioning `postgres:15-alpine` (`sample_api_db` on port `5432`).
+- [`sample-front/`](sample-front/): Angular 21 frontend configured with environment files and an `/api` proxy targeting `http://localhost:8080`. See [`sample-front/README.md`](sample-front/README.md) for scripts and proxy details.
 
-## Usage
+## Generating Your Own Workspace
 
-These folders are provided for demonstration purposes. To generate a new
-project, use the `devctl init` command as described in the main documentation.
-
-Authored by Youssef Fellah.
-Personal project.
+These directories are for reference. To scaffold a fresh project, run `devctl init` as documented in the [root README](../README.md).

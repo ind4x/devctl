@@ -1,119 +1,92 @@
 # devctl
 
-`devctl` is a professional command-line interface (CLI) designed to automate and
-orchestrate the development lifecycle for modern full-stack architectures. It
-provides a unified workflow for managing backends (Spring Boot, NestJS, Go,
-FastAPI), frontends (Angular, Vue, React, NextJS, Svelte), and their
-containerization across Linux, macOS, and Windows.
+One CLI to scaffold, run, and containerize a full-stack workspace. `devctl` creates backends and frontends from eleven framework generators, adds matching resources to both layers at once, starts every service with prefixed logs, and writes Dockerfiles and a production compose file by scanning the project tree. It runs on Linux, macOS, and Windows.
 
-## Core Features
+## From Empty Folder to Running Stack
 
--   **Cross-Platform Architecture**: Out-of-the-box support for Windows, Linux, and macOS utilizing a robust platform abstraction layer.
--   **Multi-Stack Orchestration**: Launch databases, multiple microservices, and
-    frontend dev servers with a single command. Includes real-time, prefixed log
-    streaming.
--   **Full-Stack Scaffolding**: Generate consistent business resources
-    (Entities, DTOs, Controllers, Services) across both backend and frontend
-    layers simultaneously.
--   **Instant Infrastructure**: Automatically generate optimized, multi-stage
-    `Dockerfiles` and global `docker-compose-prod.yml` configurations by scanning
-    your project tree.
--   **Interactive Dashboard**: Real-time system monitoring (CPU/RAM/Disk) and service orchestration with side-by-side log streaming (`devctl tui`).
--   **Security by Default**: Inject standardized JWT authentication and security
-    configurations into new projects.
--   **AI Agent Context Generation**: Automatically creates and updates `AGENTS.md`,
-    `CLAUDE.md`, and `.cursorrules` on project initialization, aligning coding agents
-    (Claude Code, Cursor, Copilot) with active ports, commands, and contract conventions.
+```bash
+mkdir my-app && cd my-app
+devctl init spring api --db postgres        # backend from start.spring.io
+devctl init angular front                   # frontend
+devctl add resource Product -f "name:string,price:double,quantity:int"
+devctl run                                  # database + backend + frontend, one terminal
+```
 
-## Interactive Dashboard (TUI)
+When you are ready to ship:
 
-Launch the real-time terminal dashboard using `devctl tui`:
+```bash
+devctl dockerize       # multi-stage Dockerfile per detected service
+devctl deploy          # global docker-compose-prod.yml
+```
 
-### Dashboard & System Monitoring
+Every `devctl init <framework>` also refreshes `AGENTS.md`, `CLAUDE.md`, and `.cursorrules` with the workspace's services, ports, and conventions, so coding agents such as Claude Code, Cursor, and Copilot start with accurate context. Run `devctl init agent` to regenerate them on demand.
+
+## Supported Stacks
+
+| Layer | Options |
+| :--- | :--- |
+| Backend | Spring Boot, NestJS, Express (Node.js + TypeScript), FastAPI, Django REST Framework, Go (Fiber) |
+| Frontend | Angular, Vue 3, React, Next.js, SvelteKit |
+| Database | PostgreSQL, MySQL, MongoDB |
+
+## Terminal Dashboard
+
+`devctl tui` opens a multi-tab Textual dashboard with live CPU, RAM, and disk usage, per-service start/stop controls, and side-by-side log streams. The same screens expose the Docker tools, the resource generator, and the project initializer.
+
 ![Dashboard View](screenshots/tui_dashboard.png)
 
-### Real-Time Service Controls & Log Streaming
 ![Services Control View](screenshots/tui_services_control.png)
 
 <details>
-<summary><b>View More TUI Views (Docker, Scaffolding, Project Init)</b></summary>
+<summary>Docker tools, resource generator, and project initializer</summary>
 
-#### Docker Tools
 ![Docker Scaffolding](screenshots/tui_docker_tools.png)
 
-#### Vertical Resource Generator
 ![Add Resource Generator](screenshots/tui_add_resource.png)
 
-#### Project Initializer
 ![Init Project Generator](screenshots/tui_init_project.png)
 
 </details>
 
-## Installation
+## Install
 
-You can install `devctl` locally for development:
+Python 3.10 or later.
 
 ```bash
 git clone https://github.com/ind4x/devctl.git
 cd devctl
 pip install -e .
+devctl ping            # prints "pong" when the CLI is installed correctly
 ```
 
-## Quick Start
+## Command Groups
 
-### 1. Initialize a Full-Stack Project
-
-Create a new backend and frontend in seconds:
-
-```bash
-mkdir my-app && cd my-app
-devctl init spring api --db postgres
-devctl init angular front
-```
-
-### 2. Add a Business Resource
-
-Generate a complete vertical slice of your application:
-
-```bash
-devctl add resource Product -f "name:string,price:double,quantity:int"
-```
-
-### 3. Run the Environment
-
-Launch everything in parallel with automatic database startup:
-
-```bash
-devctl run
-```
-
-## Supported Stacks
-
-| Type | Frameworks / Technologies |
+| Command | What it does |
 | :--- | :--- |
-| **Backends** | Spring Boot, NestJS, Express (NodeJS), FastAPI, Django, Go (Fiber) |
-| **Frontends** | Angular, Vue.js, ReactJS, NextJS, Svelte |
-| **Databases** | PostgreSQL, MySQL, MongoDB |
+| `devctl init <framework> [name]` | Scaffold a project; `--db` selects the Spring Boot driver, `--port` sets a local port |
+| `devctl add resource <Name> -f "field:type,..."` | Generate entity, DTO, controller, and service code across backend and frontend |
+| `devctl run` | Detect databases, backends, and frontends and run them in parallel |
+| `devctl dockerize [path]` | Write multi-stage Dockerfiles for all services |
+| `devctl deploy [path]` | Write `docker-compose-prod.yml` covering all services |
+| `devctl tui` | Launch the interactive dashboard |
 
-## Documentation
+Full options, field types, and TUI keybindings are in the [Commands Reference](COMMANDS.md).
 
-*   For a detailed reference of all available commands and their options, see the
-    [Commands Reference](COMMANDS.md).
-*   For an overview of the internal code structures and process pipelines, see the
-    [Architecture Guide](ARCHITECTURE.md).
+## Further Reading
 
-## Contributing
-
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for
-development setup and code quality guidelines.
+- [COMMANDS.md](COMMANDS.md): every command and flag.
+- [ARCHITECTURE.md](ARCHITECTURE.md): package layout, generator design, and the orchestration pipeline.
+- [CONTRIBUTING.md](CONTRIBUTING.md): development setup, tests (`pytest`), and code quality rules.
+- [CHANGELOG.md](CHANGELOG.md): release history.
 
 ## License
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
-for details.
-
----
+MIT. See [LICENSE](LICENSE).
 
 ## Author
 
-- **Author:** Youssef Fellah ([ind4x_](https://github.com/ind4x))
+Youssef Fellah ([ind4x](https://github.com/ind4x))
+
+## Collaborators
+
+- [AnouarMohamed](https://github.com/AnouarMohamed)
